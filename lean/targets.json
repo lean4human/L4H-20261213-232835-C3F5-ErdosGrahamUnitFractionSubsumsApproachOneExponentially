@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-232835-C3F5-ErdosGrahamUnitFractionSubsumsApproachOneExponentially",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7b63ab87be88c001ee2880598f6ffad828eab8d82657d74dd1d95fe615efd3b9",
+      "source": {
+        "revision": "bc85cfe867457002cdae4149c0ef0f708798c373",
+        "path": "README.md",
+        "sha256": "bd0167fd4e04e9d1a220fef075ab8093da09b9f029c9df55b7f60360f6dfb6af",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 4, Unit Fractions, printed p. 40, the question beginning “Is it true that there is” immediately after the minimum-distance paragraph.",
+        "prior_credit": "Erdős and Graham posed the question and reported an inverse-square error bound. Samuel Korsky’s 2026 preprint gives a stronger error bound with a sublinear exponent. The exponential bound in the question remains open in the sources checked."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an absolute constant $c>0$ such that for every real threshold $\\alpha$ there is a length threshold $t_0$ with the following property? Whenever $t\\ge t_0$ positive integers $s_1,\\ldots,s_t$ satisfy\n$$\n\\sum_{k=1}^{t}\\frac{1}{s_k}>\\alpha,\n$$\ncan one choose a set of indices $I\\subseteq\\{1,\\ldots,t\\}$ such that\n$$\n0\\le 1-\\sum_{k\\in I}\\frac{1}{s_k}<e^{-c\\alpha}?\n$$",
+          "title": "Erdős and Graham’s question on exponential approximation of one by unit-fraction subsums",
+          "value": "The target fixes the uniform error bound for repeated denominators and specifies exactly how the number of available terms may depend on the reciprocal sum threshold."
+        },
+        "zh": {
+          "statement": "是否存在绝对常数 $c>0$，使得对每个实数阈值 $\\alpha$，都存在项数下限 $t_0$ 满足以下性质？只要 $t\\ge t_0$ 个正整数 $s_1,\\ldots,s_t$ 满足\n$$\n\\sum_{k=1}^{t}\\frac{1}{s_k}>\\alpha,\n$$\n就能选出指标集 $I\\subseteq\\{1,\\ldots,t\\}$，使得\n$$\n0\\le 1-\\sum_{k\\in I}\\frac{1}{s_k}<e^{-c\\alpha}?\n$$",
+          "title": "埃尔德什与格雷厄姆关于单位分数子和指数逼近一的问题",
+          "value": "该命题固定了允许分母重复时的统一误差界，并明确可用项数的下限如何依赖倒数和阈值。"
+        }
+      }
+    }
+  }
 }
