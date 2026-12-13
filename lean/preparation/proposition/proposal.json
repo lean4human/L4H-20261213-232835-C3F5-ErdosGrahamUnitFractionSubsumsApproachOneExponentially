@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an absolute constant $c>0$",
+      "id": "absolute-constant",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个实数阈值 $\\alpha$，都存在项数下限 $t_0$",
+      "id": "threshold",
+      "lean_fragment": "∀ α : ℝ, ∃ t₀ : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever $t\\ge t_0$ positive integers $s_1,\\ldots,s_t$ satisfy",
+      "id": "length",
+      "lean_fragment": "∀ (t : ℕ) (s : Fin t → ℕ),\n      t₀ ≤ t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "分母 $s_k$ 是正整数，可以重复。",
+      "id": "positive-denominators",
+      "lean_fragment": "(∀ i : Fin t, 0 < s i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=1}^{t}\\frac{1}{s_k}>\\alpha,",
+      "id": "total-sum",
+      "lean_fragment": "α < Finset.sum Finset.univ (fun i : Fin t => (1 : ℝ) / (s i : ℝ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "就能选出指标集 $I\\subseteq\\{1,\\ldots,t\\}$，使得",
+      "id": "index-subset",
+      "lean_fragment": "∃ I : Finset (Fin t),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0\\le 1-\\sum_{k\\in I}\\frac{1}{s_k}<e^{-c\\alpha}?",
+      "id": "one-sided-gap",
+      "lean_fragment": "let gap : ℝ := 1 - Finset.sum I (fun i => (1 : ℝ) / (s i : ℝ))\n        0 ≤ gap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0\\le 1-\\sum_{k\\in I}\\frac{1}{s_k}<e^{-c\\alpha}?",
+      "id": "exponential-bound",
+      "lean_fragment": "gap < Real.exp (-(c * α))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7a8af72f3b405cb81f8731bf4163ad5eafd5f02d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes the order of the quantifiers and represents the selection by indices. A proof would establish the uniform exponential guarantee, and a proof of the negation would rule it out.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph and reported an inverse-square error bound. Samuel Korsky’s 2026 preprint gives a smaller error bound at large thresholds, with an exponent that grows sublinearly.",
+      "motivation": "A large total of unit fractions may allow a smaller selection to come very close to one from below. The question asks how quickly the guaranteed error can shrink as the required total grows, allowing repeated denominators.",
+      "statement": "Does there exist an absolute constant $c>0$ such that for every real threshold $\\alpha$ there is a length threshold $t_0$ with the following property? Whenever $t\\ge t_0$ positive integers $s_1,\\ldots,s_t$ satisfy\n$$\n\\sum_{k=1}^{t}\\frac{1}{s_k}>\\alpha,\n$$\ncan one choose a set of indices $I\\subseteq\\{1,\\ldots,t\\}$ such that\n$$\n0\\le 1-\\sum_{k\\in I}\\frac{1}{s_k}<e^{-c\\alpha}?\n$$",
+      "title": "Erdős and Graham’s question on exponential approximation of one by unit-fraction subsums"
+    },
+    "zh": {
+      "contribution": "Lean 命题固定了常数、阈值、长度和分母族的量词次序，并用指标集记录所选项。证明原命题可确立统一的指数误差界，证明其否定可排除这个保证。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在一九八零年的专著中提出此问，并报告了平方反比误差界。塞缪尔·科尔斯基二零二六年的预印本对较大阈值给出更小的误差界，其指数按次线性速度增长。",
+      "motivation": "当一列单位分数的总和很大时，可以从中选若干项，从下方逼近一。原问追究当总和阈值增大时，保证达到的误差能否以指数速度缩小，并允许分母重复。",
+      "statement": "是否存在绝对常数 $c>0$，使得对每个实数阈值 $\\alpha$，都存在项数下限 $t_0$ 满足以下性质？只要 $t\\ge t_0$ 个正整数 $s_1,\\ldots,s_t$ 满足\n$$\n\\sum_{k=1}^{t}\\frac{1}{s_k}>\\alpha,\n$$\n就能选出指标集 $I\\subseteq\\{1,\\ldots,t\\}$，使得\n$$\n0\\le 1-\\sum_{k\\in I}\\frac{1}{s_k}<e^{-c\\alpha}?\n$$",
+      "title": "埃尔德什与格雷厄姆关于单位分数子和指数逼近一的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-232835-C3F5-ErdosGrahamUnitFractionSubsumsApproachOneExponentially",
+  "review_scope": {
+    "boundary_cases": "长度等于 t₀ 可用，总和等于 α 不触发结论，误差等于零可用，误差等于指数上界不合格。α < 0 可取空集。其余低阈值见逐条审计。",
+    "correspondence": {
+      "conclusion": "存在指标集使误差非负且严格小于 exp(-cα)。等价地，选中和严格大于 1 - exp(-cα) 且至多等于一。",
+      "correspondence": "双语题面、假设和 Lean 保留了两条严格不等式、非严格长度门槛和误差下端。原页编号一到 t 与 Fin t 逐项重编号。",
+      "definitions": "单位分数用正自然数分母在实数中取倒数。原文的零一系数由有限指标集实现，按指标处理重数。误差定义为一减选中和。",
+      "hypotheses": "先选正 c。逐实数 α 选 t₀。每个 t ≥ t₀ 和任意长度 t 的正整数分母族，只在全体倒数和严格大于 α 时要求给出见证。",
+      "reviewer": "site-review-d9XebdoFjMs6uezh8q9kJLXJQArQwTjh6K9tI7GucPA",
+      "scope": "冻结命题回答 ErGr80 此问完整的是非。邻段最小距离与随后关于不同素数的提问各有独立范围。Korsky v2 定理 1 给出部分进展。",
+      "source_statement": "1980 年 ErGr80 第 4 节印刷页 40，PDF 第 36 页，紧接最小距离段的 Is it true that there is 问句。其单一提问是固定正 c 是否可统一给出严格指数误差界。"
+    },
+    "dependencies": "冻结文件仅导入 Mathlib，声明闭合命题 wishpool_target_prop。数学对应审核基于冻结字节和原件。命题展开、准入与解答验收各由题仓对应固定提交的必需 CI 及同次产物确认。",
+    "domains": "c 与 α 取实数，t₀ 和 t 取自然数，分母取正自然数。索引族容纳重复值，有限指标集至多使用每个出现位置一次。",
+    "nonvacuity": "任意 α、t₀ 均有足量分母一使前提成立。α > 0 时空集的误差超过指数上界，故目标有实际选取要求。",
+    "preparer": "site-publication-7a8af72f3b405cb81f8731bf4163ad5eafd5f02d",
+    "reviewer": "site-review-d9XebdoFjMs6uezh8q9kJLXJQArQwTjh6K9tI7GucPA",
+    "source_sha256": "3a572303f089696f07be453b9361e71c131aebfdeca3f81a52f9e85d6a2599ac",
+    "target_digest": "7b63ab87be88c001ee2880598f6ffad828eab8d82657d74dd1d95fe615efd3b9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 4, Unit Fractions, printed p. 40, the question beginning “Is it true that there is” immediately after the minimum-distance paragraph.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed the question and reported an inverse-square error bound. Samuel Korsky’s 2026 preprint gives a stronger error bound with a sublinear exponent. The exponential bound in the question remains open in the sources checked.",
+    "revision": "7a8af72f3b405cb81f8731bf4163ad5eafd5f02d",
+    "sha256": "3a572303f089696f07be453b9361e71c131aebfdeca3f81a52f9e85d6a2599ac"
+  },
+  "source_digest": "3a572303f089696f07be453b9361e71c131aebfdeca3f81a52f9e85d6a2599ac",
+  "sources": {
+    "README.md": {
+      "sha256": "3a572303f089696f07be453b9361e71c131aebfdeca3f81a52f9e85d6a2599ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ c : ℝ, 0 < c ∧\n  ∀ α : ℝ, ∃ t₀ : ℕ,\n    ∀ (t : ℕ) (s : Fin t → ℕ),\n      t₀ ≤ t →\n      (∀ i : Fin t, 0 < s i) →\n      α < Finset.sum Finset.univ (fun i : Fin t => (1 : ℝ) / (s i : ℝ)) →\n      ∃ I : Finset (Fin t),\n        let gap : ℝ := 1 - Finset.sum I (fun i => (1 : ℝ) / (s i : ℝ))\n        0 ≤ gap ∧ gap < Real.exp (-(c * α))\n)\n",
+    "state": "preparing",
+    "target_digest": "7b63ab87be88c001ee2880598f6ffad828eab8d82657d74dd1d95fe615efd3b9"
+  },
+  "target_id": "proposition"
+}
