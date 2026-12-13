@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "c 等于零被排除。对正阈值而言，减小一个正系数只会放宽误差要求。",
+      "clause": "absolute-constant",
+      "conclusion": "目标询问是否存在一个统一正的线性指数系数，使全部后续条件下都能选到所需子和。",
+      "definitions": "c 的类型是实数。它与实指数中的乘积 cα 使用同一个绑定，指数底为自然常数 e。",
+      "dependencies": "这个约束由 Lean 的实数次序与普通存在量词给出。没有把后续文献中的常数当成已知证人。",
+      "hypotheses": "正性在存在量词下用合取给出。因此每个候选 c 必须实际满足严格不等式 0 < c。",
+      "nonvacuity": "对任意给定的正 c，仍须面对全部阈值和充分长的可行输入。例如任意大阈值都可用足量分母 1 满足总和条件。",
+      "quantifiers": "先选一个实数 c，之后才量化阈值、长度和分母族，因此同一个 c 必须统一适用。",
+      "scope_and_credit": "1980 年原书第 40 页先问有无一个正 c，再写固定 α。本站保留这一全局量词位置。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α < 0 时可取空集，α = 0 时合格输入至少有一项并可取该项。对 0 < α ≤ 1，若单项至少 α/2 就取该项，否则取首个达到 α/2 的前缀，其和小于 α。把 c 减至至多 1/2 即满足这个区间的严格界。",
+      "clause": "threshold",
+      "conclusion": "给定 α 时存在一个长度阈值，使较长的每个合格输入各自拥有一个见证指标集。",
+      "definitions": "α 同时充当全体单位分数和的下界参数与指数误差的参数。t₀ 计数，因此取自然数。",
+      "dependencies": "本项使用实数与自然数的量词。小阈值情形只用单位分数不超过一及正 x 时 exp(-x) > 1 - x。",
+      "hypotheses": "原书写固定 α。冻结目标按每个实数 α 解释。对 α 的实际输入筛选由随后的严格总和条件给出。",
+      "nonvacuity": "任意实数 α 都可选长度大于 α 的全一分母族，亦可把长度取到任何给定 t₀ 以上。",
+      "quantifiers": "对每个实数 α，随后才能选择自然数 t₀。该选择在实际长度与分母族之前，因而可随阈值变化。",
+      "scope_and_credit": "Erdős Problems 第 312 题重述写 K > 1。上述小阈值论证说明在正分母域内，统一缩小 c 后两种阈值范围给出等价的存在性问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t = t₀ 已纳入。t = 0 时全体和为零，只有 α < 0 可满足严格总和前提，此时空集可用。",
+      "clause": "length",
+      "conclusion": "对每一个达到阈值的长度及每个满足余下前提的分母族，均须可选到满足同一误差界的 I。",
+      "definitions": "Fin t 有恰好 t 个位置。原书从 1 到 t 编号，Lean 从零开始的有限类型只重编号。",
+      "dependencies": "有限指标由 Fin t 提供，长度约束是自然数次序。没有对分母的最大值或排序施加限制。",
+      "hypotheses": "t₀ ≤ t 精确表达达到项数下限，包含等号。此长度条件与分母正性、全体和条件共同适用。",
+      "nonvacuity": "长度下限再大也仍有自然数 t 能达到，取 t 同时大于 α 再把各项分母设成 1 就得到合格输入。",
+      "quantifiers": "t₀ 固定后量化每个自然数 t 和相应长度的每个分母族。I 的选择发生在这两个全称量词之后。",
+      "scope_and_credit": "原书的 t sufficiently large 由阈值之后的存在量词表达。Korsky 的定理从其阈值起适用于任何有限长度，但给出另一误差率。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "分母 1 合法，分母 0 被排除。两个不同位置都取分母 2 时，同时选它们可恰好得到一。",
+      "clause": "positive-denominators",
+      "conclusion": "合格分母族中的任意位置均可参与选择。重复分母可通过多个相异指标各贡献一次。",
+      "definitions": "分母是自然数函数值，严格大于零时才进入命题的适用域。各位置取值可以相同。",
+      "dependencies": "使用自然数到实数的标准强制转换与实数除法。显式正性使目标与实数的零分母约定无关。",
+      "hypotheses": "Lean 对每个位置显式要求 0 < s i，保障每个用于倒数的实数强制转换值为正。",
+      "nonvacuity": "全部位置取同一个正整数仍满足此约束。例如全一族在长度大于 α 时同时满足总和条件。",
+      "quantifiers": "对所给分母族的每个 i 都检查 s i 的正性。该条件覆盖整个输入，先于见证 I 的选择。",
+      "scope_and_credit": "原书在单位分数语境按位置给系数。索引和 Korsky v2 明确采用正整数多重集，冻结稿据此写明允许重复。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "总和等于 α 的输入未触发结论。空输入给出零和，严格大于要求排除 α 等于零的空输入。",
+      "clause": "total-sum",
+      "conclusion": "这个比较筛选需要存在合格子和的输入。总和可以远大于一，选中和另须受一约束。",
+      "definitions": "Finset.univ 遍历 Fin t 全体位置。每个位置贡献实数倒数一次，相同分母在不同位置分别计入。",
+      "dependencies": "使用 Finset.sum 和实数加法、除法及次序。求和域是全体位置，与随后选择的 Finset 分开。",
+      "hypotheses": "原文总和严格大于 α，Lean 将不等式左右换位写成 α 小于总和，严格性保持一致。",
+      "nonvacuity": "取所有分母为一并令 t 大于 α，即使 α 很大也能严格达到要求，同时令 t 达到 t₀。",
+      "quantifiers": "c、α、t₀、t 与分母族均已绑定后，对所有 t 个位置求和，再决定是否适用选取结论。",
+      "scope_and_credit": "原书和 Korsky v2 都采用总和严格超过阈值。v2 另要求 K 至少为 K₀，且只证明次线性指数界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 I 为空或等于全体。α > 0 时空集的误差为一，因严格指数界小于一而不能作证。",
+      "clause": "index-subset",
+      "conclusion": "一个 I 决定实际的单位分数子和。用指标计数保留重复分母的重数及每项最多使用一次的约定。",
+      "definitions": "原书的二值系数 ε_k 等于一时正好选第 k 项。指标集合和所有这样的系数列一一对应。",
+      "dependencies": "Finset (Fin t) 和原书中的零一系数选择等价，求和对位置进行，无须把分母转成数值集合。",
+      "hypotheses": "Finset 的元素是 Fin t 的位置，因而都属于给定长度，且没有一个位置出现两次。",
+      "nonvacuity": "只要输入有一项分母 1，可取其单元素指标集。若存在两个分母 2 的位置，取这两个位置也能作证。",
+      "quantifiers": "在每个满足前提的分母族给定后分别选择 I。I 可以依赖该分母族、长度和先前的阈值。",
+      "scope_and_credit": "本项保持原书问句的选择对象。相邻最小距离问题限定来自一到 n 的集合，并另问极值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如果选中和恰为一，误差为零并满足严格正的指数上界。任何选中和大于一都会产生负误差。",
+      "clause": "one-sided-gap",
+      "conclusion": "从下方逼近允许碰到一。原书的 0 ≤ 误差与目标的 0 ≤ gap 均强制选中和不得超过一。",
+      "definitions": "gap 是一减选中倒数的实数和。非负恰好等价于选中和不超过一。",
+      "dependencies": "用实数减法的次序等价把零一系数式转成指标子和。没有使用绝对值或改为双侧逼近。",
+      "hypotheses": "全体倒数和的阈值只用于输入筛选。非负约束施加给选中和，同时要求其满足下一个严格误差界。",
+      "nonvacuity": "含分母一的可行输入给出误差零。选中空集给出误差一，显示上下两条约束都有实际作用。",
+      "quantifiers": "在 I 已选定后定义该 I 的唯一误差。上下界都约束这个误差，所以不能分别用不同子集作证。",
+      "scope_and_credit": "Erdős Problems 将同一方向写为子和至多为一。Korsky v2 也在这样的子和中选最大者。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等于正指数上界时不合格。误差等于零合格，因为实指数恒正。严格性在原页和 Lean 中都相同。",
+      "clause": "exponential-bound",
+      "conclusion": "证明 P 回答原问为是。证明 ¬P 给出否的方向，逻辑上对每个 c > 0 找到 α，使任何 t₀ 都有一个合格输入，且每个 I 要么误差负，要么误差至少为指数界。",
+      "definitions": "Real.exp (-(c * α)) 是 e 的负 cα 次幂。gap 引用同一见证子和与一的实数差。",
+      "dependencies": "该界只使用实数乘法、取负和 Mathlib 的 Real.exp。外部部分进展或带占位符的声明均未充当依赖。",
+      "hypotheses": "严格误差界适用于总和严格超过阈值且长度、正性合格的输入。上界由阈值计算，无需等同实际总和。",
+      "nonvacuity": "令 α > 0 且输入合格，误差上界严格介于零和一之间，空集无法自动满足。全一输入的单元素集提供可行见证。",
+      "quantifiers": "这里仍用最外层正 c 和既定 α。对每个合格输入，只须存在一个 I 达到这个统一上界。",
+      "scope_and_credit": "原书给出平方反比上界。Korsky v2 定理 1 给出次线性指数，因 sqrt(K log K)/K 趋零，无法推出任何固定正线性系数的指数界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b05b064fa4f57ac0595805a9e0058aec7ae3f377585371473108eef86497478e",
+  "repository": "lean4human/L4H-20261213-232835-C3F5-ErdosGrahamUnitFractionSubsumsApproachOneExponentially",
+  "reviewer_operation": "site-review-d9XebdoFjMs6uezh8q9kJLXJQArQwTjh6K9tI7GucPA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原书印刷页 40 用一个是非问句给出原题的全部信息。问句在固定 α 后要求 t 充分大，以所有项的倒数和严格超过 α 为前提，并在同一零一系数列上要求误差落入左闭右开的指数区间。冻结 P 保留全部参数、触发条件和同一个选择见证，故 P 或 ¬P 都能裁定原问。前面的最小距离以及后面的调和和与素数分母讨论是各自独立的问句。该页已知平方反比界与 2026 年预印本的次线性指数界均为部分进展。",
+  "source_digest": "3a572303f089696f07be453b9361e71c131aebfdeca3f81a52f9e85d6a2599ac",
+  "target_id": "proposition"
+}
